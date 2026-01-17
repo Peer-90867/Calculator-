@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UtilityHub - All-in-One Utility Tools</title>
+    <meta name="description" content="A simple, fast, and attractive utility website for percentage calculations, BMI tracking, and unit conversions.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6852247392792091"
+     crossorigin="anonymous"></script>
+     <meta name="google-adsense-account" content="ca-pub-6852247392792091">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UtilityHub</h1>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+            </button>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="percentage">Percentage</button>
+            <button class="tab-btn" data-tab="bmi">BMI</button>
+            <button class="tab-btn" data-tab="unit">Units</button>
+        </nav>
+
+        <main class="content">
+            <!-- Percentage Calculator -->
+            <section id="percentage" class="tab-content active">
+                <div class="card">
+                    <h2>Percentage Calculator</h2>
+                    <div class="input-container">
+                        <div class="input-row">
+                            <label for="perc-num1">What is</label>
+                            <input type="number" id="perc-num1" placeholder="50">
+                            <span>%</span>
+                        </div>
+                        <div class="input-row">
+                            <label for="perc-num2">of</label>
+                            <input type="number" id="perc-num2" placeholder="200">
+                        </div>
+                    </div>
+                    <button class="calc-btn" onclick="calculatePercentage()">Calculate</button>
+                    <div id="perc-result-area" class="result-area">
+                        <p id="perc-result-text" class="result-text"></p>
+                        <button class="copy-btn" onclick="copyResult('perc-result-text')">Copy</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BMI Calculator -->
+            <section id="bmi" class="tab-content">
+                <div class="card">
+                    <h2>BMI Calculator</h2>
+                    <div class="toggle-group">
+                        <button id="bmi-metric-btn" class="toggle-btn active" onclick="setBMIMode('metric')">Metric (kg/cm)</button>
+                        <button id="bmi-imperial-btn" class="toggle-btn" onclick="setBMIMode('imperial')">Imperial (lb/in)</button>
+                    </div>
+                    <div id="bmi-inputs" class="input-container">
+                        <!-- Dynamic inputs based on mode -->
+                    </div>
+                    <button class="calc-btn" onclick="calculateBMI()">Calculate BMI</button>
+                    <div id="bmi-result-area" class="result-area">
+                        <p id="bmi-result-text" class="result-text"></p>
+                        <p id="bmi-category-text" class="category-text"></p>
+                        <button class="copy-btn" onclick="copyResult('bmi-result-text')">Copy</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Unit Converter -->
+            <section id="unit" class="tab-content">
+                <div class="card">
+                    <h2>Unit Converter</h2>
+                    <div class="input-container">
+                        <div class="input-row full-width">
+                            <label for="unit-category">Category</label>
+                            <select id="unit-category" onchange="updateUnits()">
+                                <option value="length">Length</option>
+                                <option value="weight">Weight</option>
+                                <option value="temperature">Temperature</option>
+                            </select>
+                        </div>
+                        <div class="converter-grid">
+                            <div class="input-group">
+                                <label for="unit-from-val">From</label>
+                                <input type="number" id="unit-from-val" value="1" oninput="convertUnits()">
+                                <select id="unit-from-type" onchange="convertUnits()"></select>
+                            </div>
+                            <div class="input-group">
+                                <label for="unit-to-val">To</label>
+                                <input type="number" id="unit-to-val" readonly>
+                                <select id="unit-to-type" onchange="convertUnits()"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-area visible">
+                        <button class="copy-btn" onclick="copyUnitResult()">Copy Result</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Peer Rayan. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
